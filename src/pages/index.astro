@@ -10,6 +10,7 @@ import CubeLightsAnim from "../components/homepage/CubeLightsAnim";
 import { getCollection } from "astro:content";
 import ProjectCard from "../components/ProjectCard.astro";
 import MultiversePopup from "../components/homepage/MultiversePopup";
+import Snow from "../components/homepage/Snow.astro";
 
 const projects = await getCollection("projects");
 
@@ -102,5 +103,7 @@ function generateBreakpointClass(index: number) {
     <CubeLightsAnim client:only />
 
     <MultiversePopup client:only />
+
+    <Snow />
   </div>
 </Page>

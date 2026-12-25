@@ -1,0 +1,40 @@
+---
+---
+
+<style is:global>
+  .snowflake {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 10px white);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snowflake {
+      display: none;
+    }
+  }
+</style>
+
+<div id="snow" class="absolute inset-0 pointer-events-none overflow-clip"></div>
+
+<script>
+  // @ts-ignore-next-line
+  import { createSnow, showSnow } from "pure-snow.js";
+
+  const url =
+    "https://api.open-meteo.com/v1/forecast?latitude=42.396810384687&longitude=-71.12247891471885&current=weather_code";
+
+  const SNOW_CODES = [71, 73, 75, 77, 85, 86];
+
+  fetch(url)
+    .then((r) => r.json())
+    .then((r) => {
+      if (SNOW_CODES.includes(r.current.weather_code)) {
+        createSnow();
+        showSnow(true);
+      }
+    });
+</script>

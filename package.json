@@ -28,6 +28,7 @@
     "hastscript": "^9.0.1",
     "katex": "^0.16.8",
     "mdast-util-to-string": "^4.0.0",
+    "pure-snow.js": "^2.1.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "reading-time": "^1.5.0",
