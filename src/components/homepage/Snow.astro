@@ -24,6 +24,9 @@
   // @ts-ignore-next-line
   import { createSnow, showSnow } from "pure-snow.js";
 
+  createSnow();
+  showSnow(false);
+
   const url =
     "https://api.open-meteo.com/v1/forecast?latitude=42.396810384687&longitude=-71.12247891471885&current=weather_code";
 
@@ -33,7 +36,6 @@
     .then((r) => r.json())
     .then((r) => {
       if (SNOW_CODES.includes(r.current.weather_code)) {
-        createSnow();
         showSnow(true);
       }
     });
